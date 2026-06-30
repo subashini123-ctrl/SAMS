@@ -1,0 +1,112 @@
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.dashboard-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.icon-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    border-radius: 10px 10px 0 0 !important;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.navbar {
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.btn {
+    border-radius: 5px;
+    padding: 8px 20px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.calendar-header {
+    text-align: center;
+    font-weight: bold;
+    padding: 10px;
+    background-color: #343a40;
+    color: white;
+    border-radius: 5px;
+}
+
+.calendar-day {
+    text-align: center;
+    padding: 15px 5px;
+    border-radius: 5px;
+    min-height: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.calendar-day.empty {
+    background: transparent;
+}
+
+.calendar-day.present {
+    background-color: #d4edda;
+    border: 2px solid #28a745;
+}
+
+.calendar-day.absent {
+    background-color: #f8d7da;
+    border: 2px solid #dc3545;
+}
+
+.calendar-day.no-record {
+    background-color: #e9ecef;
+    border: 1px solid #dee2e6;
+}
+
+.day-number {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.day-status {
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.calendar-day.present .day-status {
+    color: #28a745;
+}
+
+.calendar-day.absent .day-status {
+    color: #dc3545;
+}

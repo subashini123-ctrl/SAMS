@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Attendance Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="/">Attendance System</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link active" href="/student/dashboard">My Dashboard</a></li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2>Welcome, <span th:text="${student.name}">Student</span></h2>
+                <p class="text-muted">
+                    Roll: <span th:text="${student.rollNumber}">CS101</span> |
+                    Dept: <span th:text="${student.department}">CS</span> |
+                    Email: <span th:text="${student.email}">student@college.edu</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-4 mb-3">
+                <div class="card dashboard-card border-success">
+                    <div class="card-body text-center">
+                        <h1 class="display-4 text-success" th:text="${presentCount}">0</h1>
+                        <p class="mb-0 text-muted">Present Days</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card dashboard-card border-danger">
+                    <div class="card-body text-center">
+                        <h1 class="display-4 text-danger" th:text="${absentCount}">0</h1>
+                        <p class="mb-0 text-muted">Absent Days</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card dashboard-card border-primary">
+                    <div class="card-body text-center">
+                        <h1 class="display-4 text-primary" th:text="${percentage} + '%'">0%</h1>
+                        <p class="mb-0 text-muted">Attendance %</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    Attendance Calendar -
+                    <span th:text="${monthName} + ' ' + ${year}">January 2025</span>
+                </h5>
+                <div>
+                    <a th:href="@{/student/dashboard(month=${prevMonth}, year=${prevYear})}" class="btn btn-sm btn-outline-light me-1">&larr; Prev</a>
+                    <a th:href="@{/student/dashboard}" class="btn btn-sm btn-outline-light me-1">Today</a>
+                    <a th:href="@{/student/dashboard(month=${nextMonth}, year=${nextYear})}" class="btn btn-sm btn-outline-light">Next &rarr;</a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="calendar-grid">
+                    <div class="calendar-header">Mon</div>
+                    <div class="calendar-header">Tue</div>
+                    <div class="calendar-header">Wed</div>
+                    <div class="calendar-header">Thu</div>
+                    <div class="calendar-header">Fri</div>
+                    <div class="calendar-header">Sat</div>
+                    <div class="calendar-header">Sun</div>
+
+                    <th:block th:each="i : ${#numbers.sequence(1, firstDayOfWeek - 1)}">
+                        <div class="calendar-day empty"></div>
+                    </th:block>
+
+                    <th:block th:each="day : ${#numbers.sequence(1, daysInMonth)}">
+                        <div class="calendar-day"
+                             th:classappend="${calendarData.containsKey(day)} ? (${calendarData.get(day)} ? 'present' : 'absent') : 'no-record'">
+                            <span class="day-number" th:text="${day}">1</span>
+                            <span class="day-status" th:if="${calendarData.containsKey(day)}"
+                                  th:text="${calendarData.get(day)} ? 'P' : 'A'"></span>
+                        </div>
+                    </th:block>
+                </div>
+
+                <div class="mt-3 d-flex gap-3">
+                    <span class="badge bg-success p-2">Present (P)</span>
+                    <span class="badge bg-danger p-2">Absent (A)</span>
+                    <span class="badge bg-secondary p-2">No Record</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Recent Attendance Records</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Date</th>
+                                <th>Course</th>
+                                <th>Status</th>
+                                <th>Check-in Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="record : ${records}">
+                                <td th:text="${record.date}">2025-01-15</td>
+                                <td th:text="${record.course.name}">Data Structures</td>
+                                <td>
+                                    <span th:if="${record.present}" class="badge bg-success">Present</span>
+                                    <span th:unless="${record.present}" class="badge bg-danger">Absent</span>
+                                </td>
+                                <td th:text="${record.checkInTime}">10:30 AM</td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(records)}">
+                                <td colspan="4" class="text-center text-muted">No attendance records for this month.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
